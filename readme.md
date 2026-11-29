@@ -638,5 +638,222 @@ El análisis de las mediciones horarias coincidentes se estructuró en tres etap
 <!-- FIN DE LA METODOLOGÍA -->
 
 
+<!-- RESULTADOS -->
 
+## 6. Resultados
+
+### 6.1. Análisis descriptivo de las concentraciones de MP<sub>2.5</sub>
+
+<p align="justify">
+Se caracterizó la distribución de las concentraciones horarias coincidentes de MP<sub>2.5</sub> mediante estadísticos descriptivos y diagramas de caja, diferenciando por comuna y fuente de medición.
+</p>
+
+<br>
+
+<h4 align="center">
+  <strong>Estadísticas descriptivas de las concentraciones de MP<sub>2.5</sub> por comuna y fuente de medición</strong>
+</h4>
+
+| Comuna | Fuente | n | Media | DE | Mín. | Q1 | Mediana | Q3 | Máx. |
+|:---|:---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Cerro Navia | SINCA | 3.807 | 34,1 | 28,2 | 1 | 14 | 26 | 46 | 214 |
+| Cerro Navia | CH4 | 3.807 | 31,7 | 23,1 | 0,036 | 14,3 | 25,1 | 45,6 | 141 |
+| Santiago | SINCA | 2.956 | 31,8 | 21,7 | 1 | 16 | 28 | 43 | 171 |
+| Santiago | CH56 | 2.956 | 30,8 | 24,6 | 3,91 | 14,9 | 24,6 | 38,2 | 421 |
+| Puente Alto | SINCA | 2.524 | 30,0 | 20,3 | 1 | 14 | 27 | 41 | 133 |
+| Puente Alto | CH2 | 2.524 | 31,6 | 21,0 | 0,0812 | 14,2 | 27,9 | 44,7 | 136 |
+
+<div style="margin-top: -20px; margin-bottom: 10px;">
+  <small><i>n: número de registros; DE: desviación estándar; Q1: primer cuartil; Q3: tercer cuartil. Concentraciones expresadas en µg/m³.</i></small>
+</div>
+
+<p align="center">
+  <img src="03_figuras/05_comparacion_sinca_sensores/01_boxplots/02_boxplot_sinca_sensores_por_comuna_ampliado.png" width="100%">
+</p>
+
+<p align="center">
+  <small><strong>Figura 8.</strong> Distribución de las concentraciones de MP<sub>2.5</sub> por comuna y fuente de medición.</small>
+</p>
+
+<p align="justify">
+Las distribuciones presentan similitudes entre ambas fuentes de medición, particularmente en Cerro Navia y Puente Alto. En Santiago se observa una mayor diferencia entre las medianas. Las seis distribuciones muestran indicios de asimetría positiva y presencia de valores atípicos.
+</p>
+
+<!-- FIN DEL ANÁLISIS DESCRIPTIVO -->
+
+
+<!-- REGRESIÓN LINEAL Y ANÁLISIS DE SENSIBILIDAD -->
+
+### 6.2. Regresión lineal y análisis de sensibilidad
+
+<p align="justify">
+La relación entre las concentraciones horarias coincidentes de MP<sub>2.5</sub> registradas por las estaciones SINCA y los sensores de bajo costo calibrados se evaluó mediante modelos de regresión lineal. La influencia de las concentraciones extremas sobre el ajuste de los modelos se examinó mediante un análisis de sensibilidad bajo dos escenarios.
+</p>
+
+<br>
+
+<h4 align="center">
+  <strong>Resultados de los modelos lineales y del análisis de sensibilidad</strong>
+</h4>
+
+<table border="1" cellpadding="8" cellspacing="0" width="100%" style="border-collapse: collapse;">
+  <thead>
+    <tr>
+      <th align="center" width="32%">Escenario de análisis</th>
+      <th align="center" width="18%">Comuna</th>
+      <th align="center" width="14%">Pares de<br>mediciones</th>
+      <th align="center" width="14%">Intercepto<br>(µg/m³)</th>
+      <th align="center" width="13%">Pendiente</th>
+      <th align="center" width="9%">R²</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="3" align="center" valign="middle">
+        <strong>Sin restricción</strong><br>
+        (Todos los pares<br>de mediciones)
+      </td>
+      <td align="center">Cerro&nbsp;Navia</td>
+      <td align="center">3.807</td>
+      <td align="center">6,19</td>
+      <td align="center">0,748</td>
+      <td align="center">0,839</td>
+    </tr>
+    <tr>
+      <td align="center">Santiago</td>
+      <td align="center">2.956</td>
+      <td align="center">3,28</td>
+      <td align="center">0,863</td>
+      <td align="center">0,577</td>
+    </tr>
+    <tr>
+      <td align="center">Puente&nbsp;Alto</td>
+      <td align="center">2.524</td>
+      <td align="center">5,21</td>
+      <td align="center">0,878</td>
+      <td align="center">0,721</td>
+    </tr>
+    <tr>
+      <td rowspan="3" align="center" valign="middle">
+        <strong>Con restricción</strong><br>
+        (Pares de mediciones<br>
+        con concentraciones<br>
+        ≤ 200 µg/m³)
+      </td>
+      <td align="center">Cerro&nbsp;Navia</td>
+      <td align="center">3.806</td>
+      <td align="center">6,13</td>
+      <td align="center">0,750</td>
+      <td align="center">0,839</td>
+    </tr>
+    <tr>
+      <td align="center">Santiago</td>
+      <td align="center">2.952</td>
+      <td align="center">2,65</td>
+      <td align="center">0,871</td>
+      <td align="center">0,731</td>
+    </tr>
+    <tr>
+      <td align="center">Puente&nbsp;Alto</td>
+      <td align="center">2.524</td>
+      <td align="center">5,21</td>
+      <td align="center">0,878</td>
+      <td align="center">0,721</td>
+    </tr>
+  </tbody>
+</table>
+
+<br>
+
+<p align="center">
+  <img src="03_figuras/05_comparacion_sinca_sensores/03_analisis_sensibilidad/02_comparacion_regresiones_r2_sinca_sensores.png" width="100%">
+</p>
+
+<p align="center">
+  <small><strong>Figura 9.</strong> Modelos de regresión lineal entre las mediciones SINCA y los sensores de bajo costo calibrados bajo ambos escenarios de análisis.</small>
+</p>
+
+<p align="justify">
+Cerro Navia presentó el mayor coeficiente de determinación en ambos escenarios. El análisis de sensibilidad evidenció que el ajuste lineal en Santiago fue el más susceptible a la presencia de concentraciones extremas, con un incremento del R² de 0,154 tras la exclusión de cuatro pares de mediciones. En Cerro Navia, el efecto fue prácticamente despreciable, mientras que en Puente Alto la ausencia de concentraciones superiores al umbral establecido determinó que ambos escenarios fueran equivalentes.
+</p>
+
+<!-- FIN DE LA REGRESIÓN LINEAL Y ANÁLISIS DE SENSIBILIDAD -->
+
+
+<!-- ANÁLISIS TEMPORAL DE LOS EPISODIOS EXTREMOS -->
+
+### 6.3. Análisis temporal de los episodios extremos
+
+<p align="justify">
+Se analizó el comportamiento temporal de las concentraciones horarias coincidentes de MP<sub>2.5</sub> durante los episodios con registros superiores a 200 µg/m³, considerando las 24 horas anteriores al inicio y las 24 horas posteriores al término de cada episodio.
+</p>
+
+<br>
+
+<h4 align="center">
+  <strong>Registros de concentraciones extremas de MP<sub>2.5</sub></strong>
+</h4>
+
+| Comuna | Fecha | Hora | SINCA (µg/m³) | Sensor calibrado (µg/m³) |
+|:---|:---:|:---:|---:|---:|
+| Cerro Navia | 13/06/2026 | 22:00 | **214** | 134 |
+| Santiago | 14/06/2026 | 18:00 | 133 | **203** |
+| Santiago | 22/06/2026 | 19:00 | 11 | **357** |
+| Santiago | 22/06/2026 | 20:00 | 16 | **304** |
+| Santiago | 17/08/2026 | 19:00 | 13 | **421** |
+
+<p align="center">
+  <img src="03_figuras/05_comparacion_sinca_sensores/04_episodios_extremos/01_series_temporales_episodios_extremos.png" width="100%">
+</p>
+
+<p align="center">
+  <small><strong>Figura 10.</strong> Comportamiento temporal de las concentraciones de MP<sub>2.5</sub> durante los episodios extremos identificados.</small>
+</p>
+
+<p align="justify">
+Se identificaron cuatro episodios extremos, uno en Cerro Navia y tres en Santiago. Durante los episodios del 13 y 14 de junio, ambas fuentes de medición presentaron patrones temporales similares, aunque con diferencias en la magnitud de las concentraciones máximas. En contraste, los episodios del 22 de junio y 17 de agosto se caracterizaron por incrementos abruptos en las concentraciones registradas por el sensor CH56, sin aumentos equivalentes en la estación SINCA.
+</p>
+
+<p align="justify">
+Estas discrepancias evidencian la necesidad de examinar las condiciones locales y el funcionamiento del sensor durante dichos episodios, sin que los resultados obtenidos permitan establecer su causa.
+</p>
+
+<!-- FIN DEL ANÁLISIS TEMPORAL DE LOS EPISODIOS EXTREMOS -->
+
+<p align="center">
+  <a href="#indice-del-proyecto">
+    <img src="https://img.shields.io/badge/↑_Volver_al_índice-245478?style=for-the-badge">
+  </a>
+</p>
+
+<hr>
+
+<!-- FIN DE LOS RESULTADOS -->
+
+
+<!-- CONCLUSIONES -->
+
+## 7. Conclusiones
+
+<p align="justify">
+1.&nbsp; Santiago presentó las mayores diferencias entre las medianas, mientras que las comunas de Cerro Navia y Puente Alto mostraron mayores similitudes en las distribuciones de las concentraciones de MP<sub>2.5</sub> registradas por las estaciones SINCA y los sensores de bajo costo calibrados.
+</p>
+
+<p align="justify">
+2.&nbsp; Cerro Navia presentó el mayor ajuste lineal (R² = 0,839). Las concentraciones extremas influyeron principalmente en el ajuste de Santiago, cuyo R² aumentó de 0,577 a 0,731 tras la exclusión de los pares de mediciones con concentraciones superiores a 200 µg/m³.
+</p>
+
+<p align="justify">
+3.&nbsp; Se identificaron cuatro episodios extremos, de los cuales dos presentaron incrementos abruptos en las concentraciones registradas por el sensor CH56, sin aumentos equivalentes en la estación SINCA.
+</p>
+
+<p align="center">
+  <a href="#indice-del-proyecto">
+    <img src="https://img.shields.io/badge/↑_Volver_al_índice-245478?style=for-the-badge">
+  </a>
+</p>
+
+<hr>
+
+<!-- FIN DE LAS CONCLUSIONES -->
 

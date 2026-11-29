@@ -278,6 +278,30 @@ dir.create(
 )
 
 # Guardar la figura con escala completa
+
+# Ajustes finales de presentación
+formato_episodios <- function(grafico) {
+  grafico +
+    labs(
+      title = NULL,
+      subtitle = NULL,
+      caption = NULL,
+      color = NULL,
+      y = expression("Concentración de "~MP[2.5]~(mu*g/m^3))
+    ) +
+    theme(
+      legend.text = element_text(size = 16),
+      strip.text = element_text(size = 18, face = "bold"),
+      axis.text = element_text(size = 14),
+      axis.title.x = element_text(size = 18),
+      axis.title.y = element_text(size = 18),
+      panel.spacing = grid::unit(2.5, "lines")
+    )
+}
+
+grafico_episodios_extremos <- formato_episodios(grafico_episodios_extremos)
+grafico_episodios_ampliado <- formato_episodios(grafico_episodios_ampliado)
+
 ggsave(
   filename = file.path(
     carpeta_episodios,

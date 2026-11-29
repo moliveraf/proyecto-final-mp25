@@ -40,15 +40,15 @@ graficar_modelos <- function(datos, resumen, subtitulo, limites = NULL) {
     geom_abline(slope = 1, intercept = 0, linetype = "dashed", color = "grey45") +
     geom_smooth(method = "lm", formula = y ~ x, se = FALSE, color = "#C58B18") +
     geom_text(data = etiquetas, aes(x = -Inf, y = Inf, label = etiqueta),
-              inherit.aes = FALSE, hjust = -0.1, vjust = 1.2, size = 3.5) +
-    facet_wrap(~ comuna, nrow = 1) +
+              inherit.aes = FALSE, hjust = -0.1, vjust = 1.2, size = 5.5) +
+    facet_wrap(~ factor(comuna, levels = c("Cerro Navia", "Santiago", "Puente Alto")), nrow = 1) +
     coord_equal(xlim = limites, ylim = limites) +
     labs(title = "Relación entre concentraciones de MP2.5 de SINCA y sensores",
          subtitle = subtitulo,
          x = "MP2.5 SINCA (µg/m³)", y = "MP2.5 sensor calibrado (µg/m³)",
          caption = "Línea amarilla: regresión lineal. Línea discontinua: identidad (1:1).") +
     theme_minimal(base_size = 12) +
-    theme(plot.title = element_text(face = "bold"), strip.text = element_text(face = "bold"))
+    theme(plot.title = element_text(face = "bold"), strip.text = element_text(face = "bold", size = 18), axis.text = element_text(size = 16))
 }
 grafico_regresion <- graficar_modelos(datos_modelos, resumen_modelos,
                                       "Todas las mediciones horarias coincidentes")
@@ -93,15 +93,15 @@ preparar_fila <- function(grafico, titulo) {
     scale_x_continuous(breaks = seq(0, 200, 50)) +
     scale_y_continuous(breaks = seq(0, 200, 50)) +
     labs(title = titulo, subtitle = NULL, x = NULL, y = NULL, caption = NULL) +
-    theme(plot.title = element_text(face = "bold", size = 13, hjust = 0.5,
+    theme(plot.title = element_text(face = "bold", size = 22, hjust = 0.5,
                                     margin = margin(b = 10)),
-          panel.spacing.x = grid::unit(1.6, "lines"),
+          panel.spacing.x = grid::unit(2.5, "lines"),
           plot.margin = margin(8, 16, 8, 16))
 }
 fila_completa <- preparar_fila(grafico_regresion_ampliado,
-                              "A. Todas las mediciones coincidentes")
+                              "A. Sin restricción")
 fila_sensibilidad <- preparar_fila(grafico_sensibilidad,
-                                  "B. Mediciones sin concentraciones superiores a 200 µg/m³")
+                                  "B. Con restricción")
 
 # Componer ambas filas con ejes comunes y alineación automática.
 # gtable es una dependencia de ggplot2; no requiere cargar otra librería.
@@ -115,10 +115,10 @@ grafico_comparativo <- rbind(grob_completo, grob_sensibilidad, size = "first")
 grafico_comparativo$respect <- TRUE
 
 # Ambos títulos de eje comparten exactamente la misma fuente.
-fuente_ejes <- grid::gpar(fontsize = 14, fontface = "plain", fontfamily = "sans")
-eje_y <- grid::textGrob("MP2.5 sensor calibrado (µg/m³)", rot = 90,
+fuente_ejes <- grid::gpar(fontsize = 20, fontface = "plain", fontfamily = "sans")
+eje_y <- grid::textGrob(expression(MP[2.5]~"sensor calibrado"~(mu*g/m^3)), rot = 90,
                         gp = fuente_ejes)
-eje_x <- grid::textGrob("MP2.5 SINCA (µg/m³)", gp = fuente_ejes)
+eje_x <- grid::textGrob(expression(MP[2.5]~SINCA~(mu*g/m^3)), gp = fuente_ejes)
 
 # Quitar el margen exterior izquierdo de las filas para acercar el eje Y.
 grafico_comparativo$widths[1] <- grid::unit(2, "mm")
@@ -140,16 +140,6 @@ agregar_texto <- function(tabla, texto, altura, posicion, nombre) {
 }
 grafico_comparativo <- agregar_texto(
   grafico_comparativo, eje_x, grid::unit(9, "mm"), -1, "eje_x_comun")
-grafico_comparativo <- agregar_texto(
-  grafico_comparativo,
-  grid::textGrob("Línea amarilla: regresión lineal. Línea discontinua: identidad (1:1).",
-                 gp = grid::gpar(fontsize = 10, fontfamily = "sans")),
-  grid::unit(7, "mm"), -1, "leyenda_lineas")
-grafico_comparativo <- agregar_texto(
-  grafico_comparativo,
-  grid::textGrob("Relación entre concentraciones de MP2.5 de SINCA y sensores",
-                 gp = grid::gpar(fontsize = 17, fontface = "bold", fontfamily = "sans")),
-  grid::unit(10, "mm"), 0, "titulo_general")
 grid::grid.newpage()
 grid::grid.draw(grafico_comparativo)
 

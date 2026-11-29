@@ -181,6 +181,32 @@ dir.create(carpeta_tablas, recursive = TRUE, showWarnings = FALSE)
 
 # Guardar gráfico con escala completa
 
+
+# Eliminar títulos y notas redundantes
+grafico_cajas <- grafico_cajas +
+  labs(title = NULL, subtitle = NULL, fill = NULL, caption = NULL)
+
+grafico_cajas_ampliado <- grafico_cajas_ampliado +
+  labs(title = NULL, subtitle = NULL, fill = NULL, caption = NULL)
+
+
+# Ajustar orden de comunas y notacion del eje
+orden_comunas <- c('Cerro Navia', 'Santiago', 'Puente Alto')
+
+grafico_cajas$data$comuna <- factor(
+  grafico_cajas$data$comuna, levels = orden_comunas
+)
+
+grafico_cajas_ampliado$data$comuna <- factor(
+  grafico_cajas_ampliado$data$comuna, levels = orden_comunas
+)
+
+grafico_cajas <- grafico_cajas +
+  labs(y = expression('Concentración de '~MP[2.5]~(mu*g/m^3)))
+
+grafico_cajas_ampliado <- grafico_cajas_ampliado +
+  labs(y = expression('Concentración de '~MP[2.5]~(mu*g/m^3)))
+
 ggsave(
   file.path(carpeta_figuras, "01_boxplot_sinca_sensores_por_comuna.png"),
   plot = grafico_cajas,
