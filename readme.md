@@ -1,4 +1,5 @@
 
+
 <!-- PORTADA -->
 
 <h2 align="center">
@@ -20,28 +21,14 @@ Comparación de mediciones de las estaciones SINCA de Cerro Navia, Parque O’Hi
 <hr>
 
 <p align="center">
-  <strong>Proyecto Final: Postgrado Visualización y Análisis de Datos Medioambientales</strong>
-</p>
-
-<p align="center">
-  Pontificia Universidad Católica de Chile
-</p>
-
-<p align="center">
-  Doctorado en Ciencias de la Ingeniería
-</p>
-
-<p align="center">
-  <strong>Autora:</strong> María Cristina Olivera Ferrer
-</p>
-
-<p align="center">
-  <strong>Fecha de elaboración:</strong> 3 de diciembre de 2026
+  <strong>Proyecto Final: Postgrado Visualización y Análisis de Datos Medioambientales</strong><br>
+  Pontificia Universidad Católica de Chile<br>
+  Doctorado en Ciencias de la Ingeniería<br>
+  Autora: María Cristina Olivera Ferrer<br>
+  Fecha de elaboración: 3 de diciembre de 2026
 </p>
 
 <hr>
-
-<!-- FIN DE LA PORTADA -->
 
 <p align="center">
   <a href="https://moliveraf.github.io/proyecto-final-mp25/">
@@ -50,47 +37,73 @@ Comparación de mediciones de las estaciones SINCA de Cerro Navia, Parque O’Hi
 </p>
 
 <hr>
----
 
 <!-- ÍNDICE DEL PROYECTO -->
+
+<a id="indice-del-proyecto"></a>
 
 <h3 align="center">Índice del proyecto</h3>
 
 <p align="center">
-  <a href="#descripción-del-proyecto"><img src="https://img.shields.io/badge/01-Descripción_del_proyecto-245478?style=for-the-badge&logo=readme&logoColor=white"></a>
-  <a href="#datos"><img src="https://img.shields.io/badge/02-Datos-245478?style=for-the-badge&logo=databricks&logoColor=white"></a>
-  <a href="#diccionario-de-datos"><img src="https://img.shields.io/badge/03-Diccionario-245478?style=for-the-badge&logo=gitbook&logoColor=white"></a>
+  <a href="#descripcion-del-proyecto">
+    <img src="https://img.shields.io/badge/01_Descripción_del_proyecto-245478?style=for-the-badge&logo=readme&logoColor=white">
+  </a>
+  <a href="#datos">
+    <img src="https://img.shields.io/badge/02_Datos-245478?style=for-the-badge&logo=databricks&logoColor=white">
+  </a>
+  <a href="#diccionario-de-datos">
+    <img src="https://img.shields.io/badge/03_Diccionario-245478?style=for-the-badge&logo=gitbook&logoColor=white">
+  </a>
 </p>
 
 <p align="center">
-  <a href="#validación-de-datos"><img src="https://img.shields.io/badge/04-Validación-245478?style=for-the-badge&logo=checkmarx&logoColor=white"></a>
-  <a href="#metodología"><img src="https://img.shields.io/badge/05-Metodología-245478?style=for-the-badge&logo=r&logoColor=white"></a>
-  <a href="#resultados"><img src="https://img.shields.io/badge/06-Resultados-245478?style=for-the-badge&logo=plotly&logoColor=white"></a>
+  <a href="#validacion-de-datos">
+    <img src="https://img.shields.io/badge/04_Validación-245478?style=for-the-badge&logo=checkmarx&logoColor=white">
+  </a>
+  <a href="#metodologia">
+    <img src="https://img.shields.io/badge/05_Metodología-245478?style=for-the-badge&logo=r&logoColor=white">
+  </a>
+  <a href="#resultados">
+    <img src="https://img.shields.io/badge/06_Resultados-245478?style=for-the-badge&logo=plotly&logoColor=white">
+  </a>
 </p>
 
 <p align="center">
-  <a href="#conclusiones"><img src="https://img.shields.io/badge/07-Conclusiones-245478?style=for-the-badge"></a>
-  <a href="#organización-del-repositorio"><img src="https://img.shields.io/badge/08-Repositorio-245478?style=for-the-badge&logo=github&logoColor=white"></a>
-  <a href="#reproducibilidad"><img src="https://img.shields.io/badge/09-Reproducibilidad-245478?style=for-the-badge&logo=rstudioide&logoColor=white"></a>
+  <a href="#conclusiones">
+    <img src="https://img.shields.io/badge/07_Conclusiones-245478?style=for-the-badge">
+  </a>
+  <a href="#organizacion-del-repositorio">
+    <img src="https://img.shields.io/badge/08_Repositorio-245478?style=for-the-badge&logo=github&logoColor=white">
+  </a>
+  <a href="#reproducibilidad">
+    <img src="https://img.shields.io/badge/09_Reproducibilidad-245478?style=for-the-badge&logo=rstudioide&logoColor=white">
+  </a>
 </p>
 
 <p align="center">
-  <a href="#declaración-de-uso-de-ia"><img src="https://img.shields.io/badge/10-Uso_de_IA-245478?style=for-the-badge"></a>
-  <a href="#referencias-bibliográficas"><img src="https://img.shields.io/badge/11-Referencias-245478?style=for-the-badge&logo=zotero&logoColor=white"></a>
+  <a href="#declaracion-de-uso-de-ia">
+    <img src="https://img.shields.io/badge/10_Uso_de_IA-245478?style=for-the-badge">
+  </a>
+  <a href="#referencias-bibliograficas">
+    <img src="https://img.shields.io/badge/11_Referencias-245478?style=for-the-badge&logo=zotero&logoColor=white">
+  </a>
 </p>
 
 <hr>
 
-<!-- FIN DEL ÍNDICE -->
-
-
 <!-- DESCRIPCIÓN DEL PROYECTO -->
+
+<a id="descripcion-del-proyecto"></a>
 
 ## 1. Descripción del proyecto
 
+<!-- CONTEXTO -->
+
 ### 1.1. Contexto
 
+<p align="justify">
 La contaminación atmosférica por material particulado fino (MP<sub>2.5</sub>) constituye un problema ambiental y de salud pública en Santiago de Chile. Este contaminante se encuentra asociado a diversas fuentes de emisión, entre las que se destacan el transporte en ruta, la combustión de leña, las actividades industriales y la generación de energía.
+</p>
 
 <p align="center">
   <img src="05_imagenes/06_fsensor.jpg" width="55%">
@@ -100,7 +113,9 @@ La contaminación atmosférica por material particulado fino (MP<sub>2.5</sub>) 
   <em>Figura 1. Principales fuentes de emisión asociadas al MP<sub>2.5</sub>.</em>
 </p>
 
+<p align="justify">
 La configuración geográfica de la cuenca de Santiago y las condiciones meteorológicas favorecen la acumulación del MP<sub>2.5</sub> y condicionan la distribución espacial y temporal de sus concentraciones (Muñoz et al., 2023; Puentes et al., 2021).
+</p>
 
 <p align="center">
   <img src="05_imagenes/04_santiago1.jpg" width="45%" height="180">
@@ -111,9 +126,13 @@ La configuración geográfica de la cuenca de Santiago y las condiciones meteoro
   <em>Figura 2. Condiciones de contaminación atmosférica en Santiago de Chile.</em>
 </p>
 
+<p align="justify">
 Debido a su reducido tamaño, las partículas finas pueden penetrar profundamente en las vías respiratorias, alcanzar el torrente sanguíneo y afectar diferentes órganos, representando un riesgo para la salud de la población (OMS, 2021; IARC, 2016).
+</p>
 
-En este contexto, el análisis exploratorio de los registros de MP<sub>2.5</sub> provenientes de estaciones oficiales y sensores de bajo costo calibrados permite caracterizar la variabilidad espacial y temporal de las concentraciones, así como evaluar la correlación y concordancia entre las mediciones de ambos sistemas de monitoreo durante los períodos coincidentes.
+<p align="justify">
+En este contexto, la disponibilidad de registros de MP<sub>2.5</sub> provenientes de estaciones oficiales y sensores de bajo costo calibrados ofrece la posibilidad de ampliar el conocimiento sobre el comportamiento de este contaminante en Santiago de Chile. En el presente estudio, se consideran mediciones coincidentes aquellas registradas en la misma fecha y hora por una estación SINCA y su sensor de bajo costo asociado.
+</p>
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=8heIXi31cdU">
@@ -121,14 +140,97 @@ En este contexto, el análisis exploratorio de los registros de MP<sub>2.5</sub>
   </a>
 </p>
 
+<!-- FIN DEL CONTEXTO -->
+
+<!-- ÁREA DE ESTUDIO -->
+
+### 1.2. Área de estudio
+
+<p align="justify">
+El área de estudio comprende tres comunas de Santiago de Chile: Cerro Navia, Santiago y Puente Alto, seleccionadas considerando su ubicación geográfica, sus diferentes características urbanas y la disponibilidad de registros de MP<sub>2.5</sub> provenientes de estaciones oficiales SINCA y sensores de bajo costo calibrados.
+</p>
+
+| Comuna | Ubicación | Características generales | Estación SINCA | Sensor calibrado |
+|:---:|:---:|:---|:---:|:---:|
+| Cerro Navia | Poniente | Zona residencial con presencia de actividades industriales en su entorno. | Cerro Navia | CH4 |
+| Santiago | Centro | Intensa actividad urbana, comercial y elevado flujo vehicular. | Parque O’Higgins | CH56 |
+| Puente Alto | Suroriente | Zona residencial cercana a la cordillera de los Andes. | Puente Alto | CH2 |
+
+<p align="justify">
+La selección de estas comunas permite explorar el comportamiento de las concentraciones de MP<sub>2.5</sub> en entornos urbanos con diferentes características geográficas y actividades antropogénicas.
+</p>
+
+<table align="center">
+  <tr>
+    <th width="50%">Red oficial SINCA</th>
+    <th width="50%">Red de sensores de bajo costo</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="05_imagenes/07_sinca.jpg" width="100%">
+    </td>
+    <td align="center">
+      <img src="05_imagenes/08_sensores.jpg" width="100%">
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <em>Figura 3. Distribución espacial de las estaciones SINCA y los sensores de bajo costo calibrados.</em>
+</p>
+
+<!-- FIN DEL ÁREA DE ESTUDIO -->
+
+<!-- OBJETIVOS -->
+
+### 1.3. Objetivos
+
+**Objetivo general**
+
+<p align="justify">
+Analizar la distribución espacial y el comportamiento temporal de las concentraciones de MP<sub>2.5</sub> en las comunas de Cerro Navia, Santiago y Puente Alto, mediante técnicas de análisis exploratorio y visualización de datos, evaluando la relación entre las mediciones de las estaciones oficiales SINCA y los sensores de bajo costo calibrados.
+</p>
+
+**Objetivos específicos**
+
+<ol>
+  <li>
+    <p align="justify">
+    Caracterizar y comparar la distribución de las concentraciones de MP<sub>2.5</sub> por comuna y fuente de medición.
+    </p>
+  </li>
+  <li>
+    <p align="justify">
+    Evaluar la relación entre las mediciones horarias coincidentes mediante modelos de regresión lineal y determinar la influencia de las concentraciones extremas en dicha relación.
+    </p>
+  </li>
+  <li>
+    <p align="justify">
+    Analizar el comportamiento temporal de las concentraciones de MP<sub>2.5</sub> durante los episodios extremos identificados, considerando las 24 horas anteriores al inicio y las 24 horas posteriores al término de cada episodio.
+    </p>
+  </li>
+</ol>
+
+<!-- FIN DE LOS OBJETIVOS -->
+
+<p align="center">
+  <a href="#indice-del-proyecto">
+    <img src="https://img.shields.io/badge/↑_Volver_al_índice-245478?style=for-the-badge">
+  </a>
+</p>
+
 <hr>
 
-<!-- FIN DEL CONTEXTO -->
+<!-- FIN DE LA DESCRIPCIÓN DEL PROYECTO -->
 
-<!-- FIN DEL CONTEXTO -->
+<!-- DATOS -->
 
-<!-- FIN DEL CONTEXTO -->
+<a id="datos"></a>
 
+## 2. Datos
+
+
+## 2. Datos
 
 ## Diccionario de datos
 
