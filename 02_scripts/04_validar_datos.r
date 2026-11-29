@@ -397,3 +397,85 @@ write_csv(filas_problematicas,
 
 # Comprobar las tablas guardadas
 list.files("04_tablas/02_validacion")
+
+
+# ============================================================
+# FIGURA DE REGISTROS CON ALERTAS POR COMUNA
+# ============================================================
+
+alertas_validacion <- read_csv(
+  "04_tablas/02_validacion/03_resumen_alertas_sinca_sensores.csv",
+  show_col_types = FALSE
+) |>
+  mutate(
+    comuna = factor(
+      comuna,
+      levels = c("Puente Alto", "Santiago", "Cerro Navia")
+    ),
+    fuente = if_else(
+      fuente == "SINCA",
+      "SINCA",
+      "Sensor calibrado"
+    ),
+    fuente = factor(
+      fuente,
+      levels = c("Sensor calibrado", "SINCA")
+    )
+  )
+
+figura_alertas <- ggplot(
+  alertas_validacion,
+  aes(x = total_alertas, y = comuna, fill = fuente)
+) +
+  geom_col(
+    position = position_dodge(width = 0.8),
+    width = 0.7
+  ) +
+  geom_text(
+    aes(label = total_alertas),
+    position = position_dodge(width = 0.8),
+    hjust = -0.2,
+    size = 5,
+    fontface = "bold"
+  ) +
+  scale_fill_manual(
+    values = c(
+      "SINCA" = "#4682B4",
+      "Sensor calibrado" = "#EAB54A"
+    ),
+    breaks = c("SINCA", "Sensor calibrado")
+  ) +
+  scale_x_continuous(
+    expand = expansion(mult = c(0, 0.15))
+  ) +
+  labs(
+    title = NULL,
+    x = "Cantidad de registros con alertas",
+    y = NULL,
+    fill = NULL
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    axis.text.x = element_text(size = 13),
+    axis.text.y = element_text(size = 14, face = "bold"),
+    axis.title = element_text(size = 14),
+    legend.text = element_text(size = 13),
+    legend.position = "bottom",
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank()
+  )
+
+dir.create(
+  "03_figuras/02_validacion",
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+ggsave(
+  "03_figuras/02_validacion/01_registros_con_alertas_por_comuna.png",
+  plot = figura_alertas,
+  width = 10,
+  height = 5,
+  dpi = 300,
+  bg = "white"
+)

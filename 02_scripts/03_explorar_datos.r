@@ -115,3 +115,144 @@ write_csv(
   estadisticas_iniciales,
   "04_tablas/01_exploracion/01_estadisticas_iniciales_sinca_sensores.csv"
 )
+
+
+# ============================================================
+# FIGURA DE COBERTURA TEMPORAL DE LOS DATOS ORIGINALES
+# ============================================================
+
+library(tidyverse)
+library(lubridate)
+
+archivos_cobertura <- tibble(
+  archivo = c(
+    "01_sinca_cerro_navia_mp25_2026.csv",
+    "02_sinca_parque_ohiggins_mp25_2026.csv",
+    "03_sinca_puente_alto_mp25_2026.csv",
+    "01_sensor_cerro_navia_ch4_mp25_2026.csv",
+    "02_sensor_parque_ohiggins_ch56_mp25_2026.csv",
+    "03_sensor_puente_alto_ch2_mp25_2026.csv"
+  ),
+  comuna = rep(
+    c("Cerro Navia", "Santiago", "Puente Alto"),
+    2
+  ),
+  fuente = rep(
+    c("SINCA", "Sensor calibrado"),
+    each = 3
+  )
+)
+
+cobertura_temporal <- archivos_cobertura |>
+  mutate(
+    fechas = map2(archivo, fuente, function(a, f) {
+
+      if (f == "SINCA") {
+
+        datos <- read_delim(
+          file.path(
+            "01_datos/01_datos_crudos/01_sinca", a
+          ),
+          delim = ";",
+          show_col_types = FALSE
+        )
+
+        as.Date(ymd(datos[["FECHA (YYMMDD)"]]))
+
+      } else {
+
+        datos <- read_csv(
+          file.path(
+            "01_datos/01_datos_crudos/02_sensores_bajo_costo", a
+          ),
+          show_col_types = FALSE
+        )
+
+        as.Date(parse_date_time(
+          as.character(datos$date),
+          orders = c("dmy HM", "ymd HMS", "ymd HM"),
+          quiet = TRUE
+        ))
+      }
+    }),
+    inicio = map_dbl(fechas, ~ min(.x, na.rm = TRUE)),
+    fin = map_dbl(fechas, ~ max(.x, na.rm = TRUE)),
+    inicio = as.Date(inicio, origin = "1970-01-01"),
+    fin = as.Date(fin, origin = "1970-01-01"),
+    centro = inicio + as.numeric(fin - inicio) / 2,
+    comuna = factor(
+      comuna,
+      levels = c("Cerro Navia", "Santiago", "Puente Alto")
+    ),
+    fuente = factor(
+      fuente,
+      levels = c("Sensor calibrado", "SINCA")
+    )
+  )
+
+figura_cobertura <- ggplot(cobertura_temporal) +
+  geom_segment(
+    aes(
+      x = inicio, xend = fin,
+      y = fuente, yend = fuente,
+      color = fuente
+    ),
+    linewidth = 9
+  ) +
+  geom_text(
+    aes(
+      x = centro,
+      y = fuente,
+      label = paste(
+        format(inicio, "%d/%m"),
+        format(fin, "%d/%m"),
+        sep = " - "
+      )
+    ),
+    color = "black",
+    size = 5,
+    fontface = "bold"
+  ) +
+  facet_grid(comuna ~ ., switch = "y") +
+  scale_color_manual(
+    values = c(
+      "SINCA" = "#4682B4",
+      "Sensor calibrado" = "#EAB54A"
+    ),
+    breaks = c("SINCA", "Sensor calibrado")
+  ) +
+  scale_x_date(
+    date_breaks = "1 month",
+    date_labels = "%b",
+    limits = as.Date(c("2026-03-01", "2026-09-30"))
+  ) +
+  labs(x = NULL, y = NULL, color = NULL) +
+  theme_minimal(base_size = 14) +
+  theme(
+    axis.text.y = element_blank(),
+    axis.text.x = element_text(size = 13),
+    strip.text.y.left = element_text(
+      angle = 0,
+      face = "bold",
+      size = 14
+    ),
+    legend.position = "bottom",
+    legend.text = element_text(size = 13),
+    panel.grid.major.y = element_blank(),
+    panel.grid.minor = element_blank()
+  )
+
+dir.create(
+  "03_figuras/01_cobertura_temporal",
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+ggsave(
+  "03_figuras/01_cobertura_temporal/01_cobertura_temporal_datos_originales.png",
+  plot = figura_cobertura,
+  width = 10,
+  height = 5,
+  dpi = 300,
+  bg = "white"
+)

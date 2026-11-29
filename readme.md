@@ -399,6 +399,7 @@ De los nueve controles realizados, cuatro se cumplen en ambas fuentes de medici�
 <!-- FIN DE LA VALIDACIÓN DE DATOS -->
 
 
+
 <!-- METODOLOGÍA -->
 
 <a id="metodologia"></a>
@@ -417,188 +418,63 @@ El procesamiento, análisis y visualización de los datos se realizó en R media
 El repositorio se estructuró en carpetas destinadas al almacenamiento de los datos originales y procesados, los scripts de análisis, las figuras, las tablas de resultados, las imágenes de apoyo y el informe final.
 </p>
 
-#### 📂 proyecto-final-mp25
-
-**📁 01_datos**
-
-Almacenamiento de las bases de datos originales, depuradas e integradas.
-
-- 📁 `01_datos_crudos`
-  - 📁 `01_sinca`
-  - 📁 `02_sensores_bajo_costo`
-- 📁 `02_datos_procesados`
-  - 📁 `01_sinca`
-  - 📁 `02_sensores_bajo_costo`
-  - 📁 `03_comparacion_sinca_sensores`
-
-**📁 02_scripts**
-
-| Archivo | Descripción |
-|:---|:---|
-| 📄 `01_cargar_librerias.r` | Configuración del ambiente de trabajo. |
-| 📄 `02_cargar_datos.r` | Importación de los datos originales. |
-| 📄 `03_explorar_datos.r` | Exploración inicial de los datos. |
-| 📄 `04_validar_datos.r` | Diccionario y validación de datos. |
-| 📄 `05_depurar_datos.r` | Depuración de registros. |
-| 📄 `06_integrar_mediciones_sinca_sensores.r` | Integración de mediciones coincidentes. |
-| 📄 `07_boxplots_sinca_sensores.r` | Estadísticas descriptivas y diagramas de caja. |
-| 📄 `08_regresion_lineal_r2_sinca_sensores.r` | Regresión lineal y análisis de sensibilidad. |
-| 📄 `09_analizar_episodios_extremos.r` | Análisis temporal de episodios extremos. |
-
-**📁 03_figuras**
-
-Visualizaciones generadas durante el análisis.
-
-- 📁 `01_cobertura_temporal`
-- 📁 `02_validacion`
-- 📁 `03_comparacion_sinca_sensores`
-  - 📁 `01_boxplots`
-  - 📁 `02_modelos_lineales`
-  - 📁 `03_analisis_sensibilidad`
-  - 📁 `04_episodios_extremos`
-
-**📁 04_tablas**
-
-Resultados tabulares de las diferentes etapas del proyecto.
-
-- 📁 `01_exploracion`
-- 📁 `02_validacion`
-- 📁 `03_depuracion`
-- 📁 `04_integracion`
-- 📁 `05_boxplots`
-- 📁 `06_regresion_lineal`
-
-**📁 05_imagenes**
-
-Recursos visuales de apoyo y contextualización del estudio.
-
-**📁 06_informe**
-
-Informe final elaborado mediante Quarto.
-
-**📁 docs**
-
-Publicación del informe HTML mediante GitHub Pages.
-
-**📁 renv**
-
-Gestión del ambiente reproducible del proyecto.
-
-| Archivo | Descripción |
-|:---|:---|
-| 📄 `proyecto-final-mp25.Rproj` | Archivo del proyecto de RStudio. |
-| 📄 `readme.md` | Documentación general del proyecto. |
-| 📄 `readme.html` | Versión HTML del README. |
-| 📄 `renv.lock` | Registro de las versiones de los paquetes utilizados. |
-| 📄 `.Rprofile` | Activación del ambiente reproducible. |
-| 📄 `.gitignore` | Archivos excluidos del control de versiones. |
-
-<details>
-<summary><strong>📂 Ver estructura completa del repositorio</strong></summary>
-
-```text
-proyecto-final-mp25/
+<pre>
+📂 <b>proyecto-final-mp25</b>
 │
-├── 01_datos/
-│   ├── 01_datos_crudos/
-│   │   ├── 01_sinca/
-│   │   │   ├── 01_sinca_cerro_navia_mp25_2026.csv
-│   │   │   ├── 02_sinca_parque_ohiggins_mp25_2026.csv
-│   │   │   └── 03_sinca_puente_alto_mp25_2026.csv
-│   │   └── 02_sensores_bajo_costo/
-│   │       ├── 01_sensor_cerro_navia_ch4_mp25_2026.csv
-│   │       ├── 02_sensor_parque_ohiggins_ch56_mp25_2026.csv
-│   │       └── 03_sensor_puente_alto_ch2_mp25_2026.csv
-│   │
-│   └── 02_datos_procesados/
-│       ├── 01_sinca/
-│       │   ├── 01_sinca_cerro_navia_mp25_2026.csv
-│       │   ├── 02_sinca_parque_ohiggins_mp25_2026.csv
-│       │   └── 03_sinca_puente_alto_mp25_2026.csv
-│       ├── 02_sensores_bajo_costo/
-│       │   ├── 01_sensor_cerro_navia_ch4_mp25_2026.csv
-│       │   ├── 02_sensor_parque_ohiggins_ch56_mp25_2026.csv
-│       │   └── 03_sensor_puente_alto_ch2_mp25_2026.csv
-│       └── 03_comparacion_sinca_sensores/
-│           ├── 01_comparacion_cerro_navia.csv
-│           ├── 02_comparacion_parque_ohiggins.csv
-│           ├── 03_comparacion_puente_alto.csv
-│           └── 04_mediciones_horarias_coincidentes_sinca_sensores_tres_comunas.csv
+├── 📁 <b>01_datos</b>                                     <span style="color:#527A52;"><i># Bases de datos originales y procesadas</i></span>
+│   ├── 📁 01_datos_crudos                           <span style="color:#527A52;"><i># Registros originales</i></span>
+│   │   ├── 📁 01_sinca                              <span style="color:#527A52;"><i># Estaciones oficiales</i></span>
+│   │   └── 📁 02_sensores_bajo_costo                <span style="color:#527A52;"><i># Sensores calibrados</i></span>
+│   └── 📁 02_datos_procesados                       <span style="color:#527A52;"><i># Registros depurados e integrados</i></span>
+│       ├── 📁 01_sinca                              <span style="color:#527A52;"><i># Datos SINCA depurados</i></span>
+│       ├── 📁 02_sensores_bajo_costo                <span style="color:#527A52;"><i># Datos de sensores depurados</i></span>
+│       └── 📁 03_comparacion_sinca_sensores         <span style="color:#527A52;"><i># Mediciones coincidentes</i></span>
 │
-├── 02_scripts/
-│   ├── 01_cargar_librerias.r
-│   ├── 02_cargar_datos.r
-│   ├── 03_explorar_datos.r
-│   ├── 04_validar_datos.r
-│   ├── 05_depurar_datos.r
-│   ├── 06_integrar_mediciones_sinca_sensores.r
-│   ├── 07_boxplots_sinca_sensores.r
-│   ├── 08_regresion_lineal_r2_sinca_sensores.r
-│   └── 09_analizar_episodios_extremos.r
+├── 📁 <b>02_scripts</b>                                   <span style="color:#527A52;"><i># Procesamiento y análisis</i></span>
+│   ├── 📄 01_cargar_librerias.r                     <span style="color:#527A52;"><i># Configuración del ambiente</i></span>
+│   ├── 📄 02_cargar_datos.r                         <span style="color:#527A52;"><i># Importación de datos</i></span>
+│   ├── 📄 03_explorar_datos.r                       <span style="color:#527A52;"><i># Exploración inicial</i></span>
+│   ├── 📄 04_validar_datos.r                        <span style="color:#527A52;"><i># Diccionario y validación</i></span>
+│   ├── 📄 05_depurar_datos.r                        <span style="color:#527A52;"><i># Depuración de registros</i></span>
+│   ├── 📄 06_integrar_mediciones_sinca_sensores.r   <span style="color:#527A52;"><i># Integración de mediciones</i></span>
+│   ├── 📄 07_boxplots_sinca_sensores.r              <span style="color:#527A52;"><i># Estadísticas descriptivas y boxplots</i></span>
+│   ├── 📄 08_regresion_lineal_r2_sinca_sensores.r   <span style="color:#527A52;"><i># Regresión y análisis de sensibilidad</i></span>
+│   └── 📄 09_analizar_episodios_extremos.r          <span style="color:#527A52;"><i># Análisis temporal de extremos</i></span>
 │
-├── 03_figuras/
-│   ├── 01_cobertura_temporal/
-│   │   └── 01_cobertura_temporal_datos_originales.png
-│   ├── 02_validacion/
-│   │   └── 01_registros_con_alertas_por_comuna.png
-│   └── 03_comparacion_sinca_sensores/
-│       ├── 01_boxplots/
-│       │   ├── 01_boxplot_sinca_sensores_por_comuna.png
-│       │   └── 02_boxplot_sinca_sensores_por_comuna_ampliado.png
-│       ├── 02_modelos_lineales/
-│       │   └── 01_regresion_lineal_r2_sinca_sensores_por_comuna.png
-│       ├── 03_analisis_sensibilidad/
-│       │   └── 02_comparacion_regresiones_r2_sinca_sensores.png
-│       └── 04_episodios_extremos/
-│           ├── 01_series_temporales_episodios_extremos.png
-│           └── 02_series_temporales_episodios_extremos_ampliado.png
-│
-├── 04_tablas/
-│   ├── 01_exploracion/
-│   │   └── 01_estadisticas_iniciales_sinca_sensores.csv
-│   ├── 02_validacion/
-│   │   ├── 01_diccionario_datos_sinca_sensores.csv
-│   │   ├── 02_revision_duplicados_sinca_sensores.csv
-│   │   ├── 03_resumen_alertas_sinca_sensores.csv
-│   │   ├── 04_concentraciones_superiores_200_sinca_sensores.csv
-│   │   └── 05_registros_con_alertas_sinca_sensores.csv
-│   ├── 03_depuracion/
-│   │   └── 01_resumen_datos_procesados_sinca_sensores.csv
-│   ├── 04_integracion/
-│   │   └── 01_mediciones_coincidentes_sinca_sensores.csv
-│   ├── 05_boxplots/
-│   │   └── 01_estadisticas_descriptivas_sinca_sensores_por_comuna.csv
-│   └── 06_regresion_lineal/
-│       ├── 01_modelos_lineales_r2_sinca_sensores.csv
-│       ├── 02_pares_extremos_sinca_sensores.csv
-│       └── 03_sensibilidad_r2_sinca_sensores.csv
-│
-├── 05_imagenes/
-│   ├── 01_santiago_contaminacion.jpg
-│   ├── 02_complejo_industrial_ventanas.jpg
-│   ├── 03_trafico_santiago.jpg
-│   ├── 04_santiago1.jpg
-│   ├── 05_santiago2.jpg
-│   ├── 06_fsensor.jpg
-│   ├── 07_sinca.jpg
-│   └── 08_sensores.jpg
-│
-├── 06_informe/
-│   ├── informe_final_mp25_santiago.html
-│   ├── informe_final_mp25_santiago_actualizado.html
-│   └── informe_final_mp25_santiago_actualizado.qmd
-│
-├── docs/
-├── renv/
-├── .gitignore
-├── .Rprofile
-├── proyecto-final-mp25.Rproj
-├── readme.html
-├── readme.md
-└── renv.lock
-```
 
-</details>
+├── 📁 <b>03_figuras</b>                                  <span style="color:#527A52;"><i># Visualizaciones del análisis</i></span>
+│   ├── 📁 01_cobertura_temporal                    <span style="color:#527A52;"><i># Disponibilidad temporal</i></span>
+│   ├── 📁 02_validacion                            <span style="color:#527A52;"><i># Alertas de validación</i></span>
+│   ├── 📁 03_integracion                           <span style="color:#527A52;"><i># Integración de mediciones</i></span>
+│   ├── 📁 04_metodos_analisis                      <span style="color:#527A52;"><i># Esquema de los métodos de análisis</i></span>
+│   └── 📁 05_comparacion_sinca_sensores             <span style="color:#527A52;"><i># Comparación de mediciones</i></span>
+│       ├── 📁 01_boxplots                          <span style="color:#527A52;"><i># Distribución de concentraciones</i></span>
+│       ├── 📁 02_modelos_lineales                  <span style="color:#527A52;"><i># Regresión lineal</i></span>
+│       ├── 📁 03_analisis_sensibilidad             <span style="color:#527A52;"><i># Influencia de valores extremos</i></span>
+│       └── 📁 04_episodios_extremos                <span style="color:#527A52;"><i># Series temporales</i></span>
+│
+
+
+├── 📁 <b>04_tablas</b>                                    <span style="color:#527A52;"><i># Resultados tabulares</i></span>
+│   ├── 📁 01_exploracion                            <span style="color:#527A52;"><i># Estadísticas iniciales</i></span>
+│   ├── 📁 02_validacion                             <span style="color:#527A52;"><i># Controles de calidad</i></span>
+│   ├── 📁 03_depuracion                             <span style="color:#527A52;"><i># Resumen de registros depurados</i></span>
+│   ├── 📁 04_integracion                            <span style="color:#527A52;"><i># Mediciones coincidentes</i></span>
+│   ├── 📁 05_boxplots                               <span style="color:#527A52;"><i># Estadísticas descriptivas</i></span>
+│   └── 📁 06_regresion_lineal                       <span style="color:#527A52;"><i># Modelos y sensibilidad</i></span>
+│
+├── 📁 <b>05_imagenes</b>                                  <span style="color:#527A52;"><i># Recursos visuales de apoyo</i></span>
+├── 📁 <b>06_informe</b>                                   <span style="color:#527A52;"><i># Informe elaborado en Quarto</i></span>
+├── 📁 <b>docs</b>                                         <span style="color:#527A52;"><i># Publicación en GitHub Pages</i></span>
+├── 📁 <b>renv</b>                                         <span style="color:#527A52;"><i># Gestión del ambiente reproducible</i></span>
+│
+├── 📄 proyecto-final-mp25.Rproj                     <span style="color:#527A52;"><i># Proyecto de RStudio</i></span>
+├── 📄 readme.md                                     <span style="color:#527A52;"><i># Documentación general del proyecto</i></span>
+├── 📄 readme.html                                   <span style="color:#527A52;"><i># Versión HTML del README</i></span>
+├── 📄 renv.lock                                     <span style="color:#527A52;"><i># Versiones de los paquetes utilizados</i></span>
+├── 📄 .Rprofile                                     <span style="color:#527A52;"><i># Activación del ambiente reproducible</i></span>
+└── 📄 .gitignore                                    <span style="color:#527A52;"><i># Exclusiones del control de versiones</i></span>
+</pre>
 
 <!-- FIN DE LA ORGANIZACIÓN DEL REPOSITORIO -->
 
@@ -625,24 +501,16 @@ Para el procesamiento, análisis y visualización de los datos se utilizaron los
 
 <!-- FIN DE PAQUETES UTILIZADOS -->
 
-<!-- FLUJO METODOLÓGICO -->
-
-### 5.3. Flujo metodológico
-
-<p align="justify">
-El flujo metodológico comprende las etapas de configuración del ambiente de trabajo, importación, exploración, validación, depuración e integración de los datos, seguidas del análisis estadístico descriptivo, la regresión lineal, el análisis de sensibilidad y el estudio de los episodios extremos.
-</p>
-
-<!-- PENDIENTE: INCORPORAR FIGURA 6 DEL FLUJO METODOLÓGICO -->
-
-<!-- FIN DEL FLUJO METODOLÓGICO -->
 
 <!-- DEPURACIÓN DE LOS DATOS -->
 
-### 5.4. Depuración de los datos
+
+<!-- DEPURACIÓN DE LOS DATOS -->
+
+### 5.3. Depuración de los datos
 
 <p align="justify">
-A partir de los resultados de la validación, se establecieron criterios de exclusión y conservación de registros, diferenciando las alertas que comprometen la validez de los datos de aquellas que poseen carácter informativo.
+A partir de los resultados obtenidos durante la validación, se establecieron criterios de exclusión y conservación de registros, diferenciando las alertas que comprometen la validez de los datos de aquellas de carácter informativo.
 </p>
 
 | Criterio | Decisión metodológica |
@@ -653,45 +521,111 @@ A partir de los resultados de la validación, se establecieron criterios de excl
 | Fechas y horas faltantes | Excluir |
 | Fechas fuera del período de estudio | Excluir |
 | Registros duplicados | Comprobar antes de la integración |
-| Concentraciones no negativas inferiores a 2 µg/m³ | Conservar con alerta |
-| Concentraciones superiores a 200 µg/m³ | Conservar con alerta |
+| Concentraciones no negativas inferiores a 2 µg/m³ | Conservar |
+| Concentraciones superiores a 200 µg/m³ | Conservar |
 
 <p align="justify">
-Las concentraciones no negativas inferiores a 2 µg/m³ y las superiores a 200 µg/m³ se conservaron para el análisis, debido a que estos valores constituyen criterios de revisión y no límites de exclusión automática ni umbrales normativos.
+Las concentraciones no negativas inferiores a 2 µg/m³ y las superiores a 200 µg/m³ se mantuvieron en las bases de datos, dado que corresponden a alertas de carácter informativo.
+</p>
+
+<br>
+
+<h4 align="center">
+  <strong>Balance de la depuración por comuna y fuente de medición</strong>
+</h4>
+
+<br>
+
+| Comuna | Fuente | Registros originales | Registros excluidos | Registros conservados | Conservación (%) |
+|:---|:---:|---:|---:|---:|---:|
+| Cerro Navia | SINCA | 5.135 | 126 | 5.009 | 97,6 |
+| Cerro Navia | CH4 | 4.253 | 345 | 3.908 | 91,9 |
+| Santiago | SINCA | 5.135 | 104 | 5.031 | 98,0 |
+| Santiago | CH56 | 3.182 | 224 | 2.958 | 93,0 |
+| Puente Alto | SINCA | 5.135 | 89 | 5.046 | 98,3 |
+| Puente Alto | CH2 | 2.840 | 308 | 2.532 | 89,2 |
+| **Total** | | **25.680** | **1.196** | **24.484** | **95,3** |
+
+
+<p align="justify">
+En términos generales, se conservó el 95,3 % de los registros originales. Las estaciones SINCA presentaron porcentajes de conservación superiores al 97 %, mientras que en los sensores de bajo costo estos oscilaron entre el 89,2 % y el 93,0 %. El sensor CH2, ubicado en Puente Alto, presentó la mayor proporción de registros excluidos (10,8 %).
 </p>
 
 <p align="justify">
-Los datos originales se mantuvieron sin modificaciones, almacenándose los registros depurados en la carpeta 02_datos_procesados.
+Finalmente, los registros depurados se almacenaron en la carpeta 02_datos_procesados, manteniendo las bases de datos originales sin modificaciones.
 </p>
 
 <!-- FIN DE LA DEPURACIÓN DE LOS DATOS -->
 
+
 <!-- INTEGRACIÓN DE LAS MEDICIONES HORARIAS -->
 
-### 5.5. Integración de las mediciones horarias
+### 5.4. Integración de las mediciones horarias
 
 <p align="justify">
-La integración de las bases de datos se realizó mediante la función inner_join(), seleccionando exclusivamente las mediciones con coincidencia exacta de fecha y hora entre cada estación SINCA y su sensor de bajo costo asociado.
+Una vez depuradas las bases de datos, se integraron las mediciones horarias de MP<sub>2.5</sub> de las estaciones SINCA y los sensores de bajo costo calibrados, seleccionando los registros coincidentes en fecha y hora para cada comuna.
 </p>
 
-<p align="justify">
-Este procedimiento se desarrolló de manera independiente para cada comuna, considerando las diferencias en la cobertura temporal y en la disponibilidad de registros de ambos sistemas de monitoreo.
+<!-- INCORPORAR FIGURA 6 DE INTEGRACIÓN -->
+
+<br>
+
+<p align="center">
+  <img src="03_figuras/03_integracion/01_integracion_mediciones_horarias.png" width="85%">
 </p>
 
-<!-- PENDIENTE: INCORPORAR FIGURA 7 DE INTEGRACIÓN -->
+<p align="center">
+  <em>Figura 6. Integración de las mediciones horarias de MP<sub>2.5</sub>.</em>
+</p>
+
+<br>
+
+<h4 align="center">
+  <strong>Balance de la integración de las mediciones horarias por comuna</strong>
+</h4>
+
+<br>
 
 | Comuna | Estación SINCA | Sensor | Registros SINCA depurados | Registros sensor depurados | Pares coincidentes |
 |:---|:---|:---:|---:|---:|---:|
-| Cerro Navia | Cerro Navia | CH4 | — | — | — |
-| Santiago | Parque O’Higgins | CH56 | — | — | — |
-| Puente Alto | Puente Alto | CH2 | — | — | — |
-| **Total** | | | — | — | — |
+| Cerro Navia | Cerro Navia | CH4 | 5.009 | 3.908 | 3.807 |
+| Santiago | Parque O’Higgins | CH56 | 5.031 | 2.958 | 2.956 |
+| Puente Alto | Puente Alto | CH2 | 5.046 | 2.532 | 2.524 |
+| **Total** | | | **15.086** | **9.398** | **9.287** |
+
 
 <p align="justify">
-Las mediciones horarias coincidentes constituyeron la base de datos utilizada para los análisis estadísticos descriptivos, los modelos de regresión lineal, el análisis de sensibilidad y el estudio de los episodios extremos.
+Como resultado de la integración, se obtuvieron 9.287 pares de mediciones horarias coincidentes, correspondientes al 98,8 % de los registros depurados de los sensores de bajo costo. Cerro Navia presentó la mayor cantidad de pares, seguida de Santiago y Puente Alto.
+</p>
+
+<p align="justify">
+La base de datos integrada constituyó el punto de partida para los análisis estadísticos y las visualizaciones desarrolladas en el proyecto.
 </p>
 
 <!-- FIN DE LA INTEGRACIÓN DE LAS MEDICIONES HORARIAS -->
+
+<!-- MÉTODOS DE ANÁLISIS -->
+
+### 5.5. Métodos de análisis
+
+<p align="justify">
+El análisis de las mediciones horarias coincidentes se estructuró en tres etapas, en correspondencia con los objetivos específicos del proyecto.
+</p>
+
+<!-- INCORPORAR FIGURA 7 DE MÉTODOS DE ANÁLISIS -->
+
+
+<p align="center">
+  <img src="03_figuras/04_metodos_analisis/01_metodos_analisis.png" width="95%">
+</p>
+
+<p align="center">
+  <em>Figura 7. Métodos de análisis aplicados a las mediciones horarias coincidentes.</em>
+</p>
+
+<br>
+
+<!-- FIN DE LOS MÉTODOS DE ANÁLISIS -->
 
 <p align="center">
   <a href="#indice-del-proyecto">
@@ -705,166 +639,4 @@ Las mediciones horarias coincidentes constituyeron la base de datos utilizada pa
 
 
 
-### 2. Distribución de MP2.5
 
-| Comuna | Promedio SINCA (µg/m³) | Promedio sensor (µg/m³) |
-|:--|--:|--:|
-| Cerro Navia | 34,1 | 31,7 |
-| Puente Alto | 30,0 | 31,6 |
-| Santiago | 31,8 | 30,8 |
-
-![Boxplots de MP2.5 por comuna y fuente](03_figuras/01_comparacion_sinca_sensores/01_boxplots/02_boxplot_sinca_sensores_por_comuna_ampliado.png)
-
-*Figura 1. Distribución de las concentraciones horarias coincidentes, con escala ampliada.*
-
-Cerro Navia presenta el promedio SINCA más alto de las tres comunas en los períodos coincidentes. Las diferencias de cobertura temporal impiden interpretar estos promedios como comparaciones estacionales equivalentes.
-
-### 3. Regresión y sensibilidad a valores extremos
-
-| Comuna | R² con todos los pares | R² sin extremos | Pares excluidos |
-|:--|--:|--:|--:|
-| Cerro Navia | 0,839 | 0,839 | 1 |
-| Puente Alto | 0,721 | 0,721 | 0 |
-| Santiago | 0,577 | 0,731 | 4 |
-
-![Comparación de regresiones con y sin extremos](03_figuras/01_comparacion_sinca_sensores/03_analisis_sensibilidad/02_comparacion_regresiones_r2_sinca_sensores.png)
-
-*Figura 2. Sensibilidad del ajuste lineal a las observaciones superiores a 200 µg/m³.*
-
-En Santiago, retirar cuatro pares extremos eleva R² de 0,577 a 0,731. La exclusión se utiliza solo en el análisis de sensibilidad, sin modificar la base general.
-
-### 4. Episodios extremos
-
-Se identificaron cinco pares extremos, agrupados en cuatro episodios:
-
-| Comuna | Fecha | Pares extremos | Fuente que supera 200 µg/m³ |
-|:--|:--|--:|:--|
-| Cerro Navia | 13/06/2026 | 1 | SINCA |
-| Santiago | 14/06/2026 | 1 | CH56 |
-| Santiago | 22/06/2026 | 2 | CH56 |
-| Santiago | 17/08/2026 | 1 | CH56 |
-
-![Series temporales de episodios extremos](03_figuras/01_comparacion_sinca_sensores/04_episodios_extremos/02_series_temporales_episodios_extremos_ampliado.png)
-
-*Figura 3. Episodios extremos con escala ampliada de 0 a 150 µg/m³.*
-
-Los episodios del 22 de junio y 17 de agosto en Santiago presentan picos abruptos en CH56 sin incrementos equivalentes en Parque O'Higgins. Los registros disponibles no permiten determinar de forma concluyente el origen de esos picos.
-
-## Conclusiones
-
-Las mediciones de SINCA y sensores calibrados muestran asociaciones lineales positivas, con diferencias entre comunas. Un número reducido de pares extremos modifica apreciablemente el ajuste en Santiago. Estos valores podrían relacionarse con un evento atípico, como un incendio, aunque no se ha determinado su origen. Por ello, conviene examinar su contexto temporal antes de decidir si excluirlos de un análisis.
-
-## Organización del repositorio
-
-La siguiente estructura muestra las carpetas, subcarpetas y archivos del proyecto.
-
-```text
-proyecto-final-mp25/
-|
-|-- 01_datos/
-|   |-- 01_datos_crudos/
-|   |   |-- 01_sinca/
-|   |   |   |-- 01_sinca_cerro_navia_mp25_2026.csv
-|   |   |   |-- 02_sinca_parque_ohiggins_mp25_2026.csv
-|   |   |   |-- 03_sinca_puente_alto_mp25_2026.csv
-|   |   |-- 02_sensores_bajo_costo/
-|   |   |   |-- 01_sensor_cerro_navia_ch4_mp25_2026.csv
-|   |   |   |-- 02_sensor_parque_ohiggins_ch56_mp25_2026.csv
-|   |   |   |-- 03_sensor_puente_alto_ch2_mp25_2026.csv
-|   |-- 02_datos_procesados/
-|   |   |-- 01_sinca/
-|   |   |   |-- 01_sinca_cerro_navia_mp25_2026.csv
-|   |   |   |-- 02_sinca_parque_ohiggins_mp25_2026.csv
-|   |   |   |-- 03_sinca_puente_alto_mp25_2026.csv
-|   |   |-- 02_sensores_bajo_costo/
-|   |   |   |-- 01_sensor_cerro_navia_ch4_mp25_2026.csv
-|   |   |   |-- 02_sensor_parque_ohiggins_ch56_mp25_2026.csv
-|   |   |   |-- 03_sensor_puente_alto_ch2_mp25_2026.csv
-|   |   |-- 03_comparacion_sinca_sensores/
-|   |   |   |-- 01_comparacion_cerro_navia.csv
-|   |   |   |-- 02_comparacion_parque_ohiggins.csv
-|   |   |   |-- 03_comparacion_puente_alto.csv
-|   |   |   |-- 04_mediciones_horarias_coincidentes_sinca_sensores_tres_comunas.csv
-|
-|-- 02_scripts/
-|   |-- 01_cargar_librerias.r
-|   |-- 02_cargar_datos.r
-|   |-- 03_explorar_datos.r
-|   |-- 04_validar_datos.r
-|   |-- 05_depurar_datos.r
-|   |-- 06_integrar_mediciones_sinca_sensores.r
-|   |-- 07_boxplots_sinca_sensores.r
-|   |-- 08_regresion_lineal_r2_sinca_sensores.r
-|   |-- 09_analizar_episodios_extremos.r
-|
-|-- 03_figuras/
-|   |-- 01_comparacion_sinca_sensores/
-|   |   |-- 01_boxplots/
-|   |   |   |-- 01_boxplot_sinca_sensores_por_comuna.png
-|   |   |   |-- 02_boxplot_sinca_sensores_por_comuna_ampliado.png
-|   |   |-- 02_modelos_lineales/
-|   |   |   |-- 01_regresion_lineal_r2_sinca_sensores_por_comuna.png
-|   |   |-- 03_analisis_sensibilidad/
-|   |   |   |-- 02_comparacion_regresiones_r2_sinca_sensores.png
-|   |   |-- 04_episodios_extremos/
-|   |   |   |-- 01_series_temporales_episodios_extremos.png
-|   |   |   |-- 02_series_temporales_episodios_extremos_ampliado.png
-|
-|-- 04_tablas/
-|   |-- 01_exploracion/
-|   |   |-- 01_estadisticas_iniciales_sinca_sensores.csv
-|   |-- 02_validacion/
-|   |   |-- 01_diccionario_datos_sinca_sensores.csv
-|   |   |-- 02_revision_duplicados_sinca_sensores.csv
-|   |   |-- 03_resumen_alertas_sinca_sensores.csv
-|   |   |-- 04_concentraciones_superiores_200_sinca_sensores.csv
-|   |   |-- 05_registros_con_alertas_sinca_sensores.csv
-|   |-- 03_depuracion/
-|   |   |-- 01_resumen_datos_procesados_sinca_sensores.csv
-|   |-- 04_integracion/
-|   |   |-- 01_mediciones_coincidentes_sinca_sensores.csv
-|   |-- 05_boxplots/
-|   |   |-- 01_estadisticas_descriptivas_sinca_sensores_por_comuna.csv
-|   |-- 06_regresion_lineal/
-|   |   |-- 01_modelos_lineales_r2_sinca_sensores.csv
-|   |   |-- 02_pares_extremos_sinca_sensores.csv
-|   |   |-- 03_sensibilidad_r2_sinca_sensores.csv
-|
-|-- 05_imagenes/
-|   |-- 01_santiago1.jpg
-|   |-- 02_santiago2.jpg
-|   |-- 03_fsensor.jpg
-|   |-- 04_sinca.jpg
-|   |-- 05_sensores.jpg
-|
-|-- 06_informe/
-|   |-- informe_final_mp25_santiago.qmd
-|
-|-- docs/
-|   |-- index.html
-|
-|-- renv/
-|-- renv.lock
-|-- .gitignore
-|-- .Rprofile
-|-- readme.md
-|-- readme.html
-|-- proyecto-final-mp25.Rproj
-```
-
-## Reproducibilidad
-
-El repositorio conserva los datos originales y usa rutas relativas. El ambiente de paquetes se registra en `renv.lock`. Para reproducir el procesamiento:
-
-```r
-renv::restore()
-renv::status()
-```
-
-## Referencias
-
-- [Sistema de Información Nacional de Calidad del Aire (SINCA)](https://sinca.mma.gob.cl/). Ministerio del Medio Ambiente de Chile.
-- [Aire Ciudadano: sensores CHS](https://sensor.aireciudadano.com/d/xTdfdbchs/sensores-chs?orgId=1).
-- Jorquera, H., & Barraza, F. (2012). Source apportionment of ambient PM2.5 in Santiago, Chile: 1999 and 2004 results. *Science of the Total Environment, 435–436*, 418–429. https://doi.org/10.1016/j.scitotenv.2012.07.049
-- Romero, H., et al. (2010). Climas urbanos y contaminación atmosférica en Santiago de Chile. *EURE, 36*(109). [Artículo](https://www.scielo.cl/scielo.php?pid=S0250-71612010000300002&script=sci_arttext).
-- Wilke, C. O. (2019). *Fundamentals of Data Visualization*. O'Reilly Media. https://clauswilke.com/dataviz/
