@@ -33,13 +33,10 @@ Comparación de mediciones de las estaciones SINCA de Cerro Navia, Parque O’Hi
 <hr>
 
 <p align="center">
-  <a href="https://moliveraf.github.io/proyecto-final-mp25/">
+  <a href="https://moliveraf.github.io/proyecto-final-mp25/?v=0936274">
     Consultar informe en formato HTML
   </a>
 </p>
-
-<hr>
-
 
 <!-- ÍNDICE DEL PROYECTO -->
 
