@@ -84,58 +84,51 @@ Comparación de mediciones de las estaciones SINCA de Cerro Navia, Parque O’Hi
 <!-- FIN DEL ÍNDICE -->
 
 
+<!-- DESCRIPCIÓN DEL PROYECTO -->
 
+## 1. Descripción del proyecto
 
+### 1.1. Contexto
 
+La contaminación atmosférica por material particulado fino (MP<sub>2.5</sub>) constituye un problema ambiental y de salud pública en Santiago de Chile. Este contaminante se encuentra asociado a diversas fuentes de emisión, entre las que se destacan el transporte en ruta, la combustión de leña, las actividades industriales y la generación de energía.
 
-## Video de apoyo
+<p align="center">
+  <img src="05_imagenes/06_fsensor.jpg" width="55%">
+</p>
 
-El siguiente recurso audiovisual complementa la presentación del contexto del estudio.
+<p align="center">
+  <em>Figura 1. Principales fuentes de emisión asociadas al MP<sub>2.5</sub>.</em>
+</p>
 
-[![Ver video de apoyo en YouTube](https://img.youtube.com/vi/8heIXi31cdU/hqdefault.jpg)](https://www.youtube.com/watch?v=8heIXi31cdU)
+La configuración geográfica de la cuenca de Santiago y las condiciones meteorológicas favorecen la acumulación del MP<sub>2.5</sub> y condicionan la distribución espacial y temporal de sus concentraciones (Muñoz et al., 2023; Puentes et al., 2021).
 
-[Ver el video en YouTube](https://www.youtube.com/watch?v=8heIXi31cdU)
+<p align="center">
+  <img src="05_imagenes/04_santiago1.jpg" width="45%" height="180">
+  <img src="05_imagenes/05_santiago2.jpg" width="45%" height="180">
+</p>
 
----
+<p align="center">
+  <em>Figura 2. Condiciones de contaminación atmosférica en Santiago de Chile.</em>
+</p>
 
-## Proyecto
+Debido a su reducido tamaño, las partículas finas pueden penetrar profundamente en las vías respiratorias, alcanzar el torrente sanguíneo y afectar diferentes órganos, representando un riesgo para la salud de la población (OMS, 2021; IARC, 2016).
 
-El material particulado fino (MP2.5) constituye un problema relevante de calidad del aire en Santiago de Chile. Este proyecto explora su variabilidad espacial y temporal mediante registros horarios de estaciones oficiales SINCA y sensores de bajo costo previamente calibrados, comparados en períodos coincidentes.
+En este contexto, el análisis exploratorio de los registros de MP<sub>2.5</sub> provenientes de estaciones oficiales y sensores de bajo costo calibrados permite caracterizar la variabilidad espacial y temporal de las concentraciones, así como evaluar la correlación y concordancia entre las mediciones de ambos sistemas de monitoreo durante los períodos coincidentes.
 
-Objetivo: analizar las concentraciones de MP2.5 en Cerro Navia, Santiago y Puente Alto, caracterizar sus distribuciones, explorar la asociación lineal entre fuentes y examinar el efecto de observaciones extremas. La calibración instrumental de los sensores no forma parte del estudio.
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=8heIXi31cdU">
+    <img src="https://img.shields.io/badge/Ver_recurso_audiovisual_sobre_contexto_del_estudio-245478?style=for-the-badge&logo=youtube&logoColor=white">
+  </a>
+</p>
 
-## Datos y área de estudio
+<hr>
 
-| Comuna | Sector | Estación SINCA | Sensor calibrado |
-|:--|:--|:--|:--|
-| Cerro Navia | Poniente | Cerro Navia | CH4 |
-| Santiago | Centro | Parque O'Higgins | CH56 |
-| Puente Alto | Suroriente | Puente Alto | CH2 |
+<!-- FIN DEL CONTEXTO -->
 
-### Justificación de la selección de las comunas
+<!-- FIN DEL CONTEXTO -->
 
-Se seleccionaron las comunas de Cerro Navia, Santiago y Puente Alto debido a su ubicación geográfica en distintos sectores de la ciudad: poniente, centro y suroriente, respectivamente. Esta distribución permite explorar la variabilidad espacial de las concentraciones de MP2.5 en Santiago de Chile. Asimismo, la disponibilidad de mediciones de estaciones SINCA y sensores de bajo costo calibrados en las tres comunas permite comparar las concentraciones horarias coincidentes entre ambas fuentes de información.
+<!-- FIN DEL CONTEXTO -->
 
-| Fuente | Período disponible |
-|:--|:--|
-| SINCA (tres estaciones) | 01/03/2026–30/09/2026 |
-| Sensor CH4 | 19/03/2026–12/09/2026 |
-| Sensor CH56 | 16/04/2026–27/08/2026 |
-| Sensor CH2 | 05/05/2026–31/08/2026 |
-
-### Redes de monitoreo
-
-| Estaciones SINCA | Sensores de bajo costo |
-|:--:|:--:|
-| ![Red SINCA](05_imagenes/04_sinca.jpg) | ![Red de sensores](05_imagenes/05_sensores.jpg) |
-
-### Contexto urbano y fuentes de MP2.5
-
-| Contexto urbano de Santiago | Fuentes y monitoreo de MP2.5 |
-|:--:|:--:|
-| ![Santiago de Chile](05_imagenes/02_santiago2.jpg) | ![Fuentes de MP2.5](05_imagenes/03_fsensor.jpg) |
-
-Procedencia: [SINCA, Ministerio del Medio Ambiente](https://sinca.mma.gob.cl/) y registros calibrados facilitados para el proyecto ([Aire Ciudadano](https://sensor.aireciudadano.com/d/xTdfdbchs/sensores-chs?orgId=1)). Los datos originales se conservan sin modificaciones. Las comparaciones utilizan únicamente fechas y horas coincidentes.
 
 ## Diccionario de datos
 
