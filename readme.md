@@ -43,13 +43,50 @@ Comparación de mediciones de las estaciones SINCA de Cerro Navia, Parque O’Hi
 
 <!-- FIN DE LA PORTADA -->
 
+<p align="center">
+  <a href="https://moliveraf.github.io/proyecto-final-mp25/">
+    Consultar informe en formato HTML
+  </a>
+</p>
+
+<hr>
 ---
 
-## Acceso al informe HTML
+<!-- ÍNDICE DEL PROYECTO -->
 
-[Abrir el informe completo en HTML (GitHub Pages)](https://moliveraf.github.io/proyecto-final-mp25/)
+<h3 align="center">Índice del proyecto</h3>
 
-[Consultar el archivo HTML en el repositorio](docs/index.html)
+<p align="center">
+  <a href="#descripción-del-proyecto"><img src="https://img.shields.io/badge/01-Descripción_del_proyecto-245478?style=for-the-badge&logo=readme&logoColor=white"></a>
+  <a href="#datos"><img src="https://img.shields.io/badge/02-Datos-245478?style=for-the-badge&logo=databricks&logoColor=white"></a>
+  <a href="#diccionario-de-datos"><img src="https://img.shields.io/badge/03-Diccionario-245478?style=for-the-badge&logo=gitbook&logoColor=white"></a>
+</p>
+
+<p align="center">
+  <a href="#validación-de-datos"><img src="https://img.shields.io/badge/04-Validación-245478?style=for-the-badge&logo=checkmarx&logoColor=white"></a>
+  <a href="#metodología"><img src="https://img.shields.io/badge/05-Metodología-245478?style=for-the-badge&logo=r&logoColor=white"></a>
+  <a href="#resultados"><img src="https://img.shields.io/badge/06-Resultados-245478?style=for-the-badge&logo=plotly&logoColor=white"></a>
+</p>
+
+<p align="center">
+  <a href="#conclusiones"><img src="https://img.shields.io/badge/07-Conclusiones-245478?style=for-the-badge"></a>
+  <a href="#organización-del-repositorio"><img src="https://img.shields.io/badge/08-Repositorio-245478?style=for-the-badge&logo=github&logoColor=white"></a>
+  <a href="#reproducibilidad"><img src="https://img.shields.io/badge/09-Reproducibilidad-245478?style=for-the-badge&logo=rstudioide&logoColor=white"></a>
+</p>
+
+<p align="center">
+  <a href="#declaración-de-uso-de-ia"><img src="https://img.shields.io/badge/10-Uso_de_IA-245478?style=for-the-badge"></a>
+  <a href="#referencias-bibliográficas"><img src="https://img.shields.io/badge/11-Referencias-245478?style=for-the-badge&logo=zotero&logoColor=white"></a>
+</p>
+
+<hr>
+
+<!-- FIN DEL ÍNDICE -->
+
+
+
+
+
 
 ## Video de apoyo
 
@@ -58,15 +95,6 @@ El siguiente recurso audiovisual complementa la presentación del contexto del e
 [![Ver video de apoyo en YouTube](https://img.youtube.com/vi/8heIXi31cdU/hqdefault.jpg)](https://www.youtube.com/watch?v=8heIXi31cdU)
 
 [Ver el video en YouTube](https://www.youtube.com/watch?v=8heIXi31cdU)
-
----
-
-## Navegación
-
-| Proyecto | Datos | Diccionario | Metodología |
-|:--:|:--:|:--:|:--:|
-| [Proyecto](#proyecto) | [Datos](#datos-y-área-de-estudio) | [Diccionario](#diccionario-de-datos) | [Metodología](#metodología) |
-| [Resultados](#resultados-principales) | [Repositorio](#organización-del-repositorio) | [Reproducibilidad](#reproducibilidad) | [Referencias](#referencias) |
 
 ---
 
