@@ -156,7 +156,7 @@ grid::grid.draw(grafico_comparativo)
 # ----------------------------------------------------------------------------
 # 5. GUARDAR TABLAS Y FIGURAS
 
-base_figuras <- "03_figuras/01_comparacion_sinca_sensores"
+base_figuras <- "03_figuras/03_comparacion_sinca_sensores"
 
 carpeta_modelos <- file.path(base_figuras, "02_modelos_lineales")
 carpeta_sensibilidad <- file.path(base_figuras, "03_analisis_sensibilidad")

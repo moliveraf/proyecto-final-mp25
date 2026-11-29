@@ -267,7 +267,7 @@ print(grafico_episodios_ampliado)
 # 6. GUARDAR Y COMPROBAR LAS FIGURAS GENERADAS
 
 carpeta_episodios <- paste0(
-  "03_figuras/01_comparacion_sinca_sensores/",
+  "03_figuras/03_comparacion_sinca_sensores/",
   "04_episodios_extremos"
 )
 

@@ -173,7 +173,7 @@ print(grafico_cajas_ampliado)
 
 # 5. GUARDAR FIGURAS Y TABLA
 
-carpeta_figuras <- "03_figuras/01_comparacion_sinca_sensores/01_boxplots"
+carpeta_figuras <- "03_figuras/03_comparacion_sinca_sensores/01_boxplots"
 carpeta_tablas <- "04_tablas/05_boxplots"
 
 dir.create(carpeta_figuras, recursive = TRUE, showWarnings = FALSE)
