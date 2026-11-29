@@ -40,6 +40,7 @@ Comparación de mediciones de las estaciones SINCA de Cerro Navia, Parque O’Hi
 
 <hr>
 
+
 <!-- ÍNDICE DEL PROYECTO -->
 
 <a id="indice-del-proyecto"></a>
@@ -74,24 +75,24 @@ Comparación de mediciones de las estaciones SINCA de Cerro Navia, Parque O’Hi
   <a href="#conclusiones">
     <img src="https://img.shields.io/badge/07_Conclusiones-245478?style=for-the-badge">
   </a>
-  <a href="#organizacion-del-repositorio">
-    <img src="https://img.shields.io/badge/08_Repositorio-245478?style=for-the-badge&logo=github&logoColor=white">
-  </a>
   <a href="#reproducibilidad">
-    <img src="https://img.shields.io/badge/09_Reproducibilidad-245478?style=for-the-badge&logo=rstudioide&logoColor=white">
+    <img src="https://img.shields.io/badge/08_Reproducibilidad-245478?style=for-the-badge&logo=rstudioide&logoColor=white">
+  </a>
+  <a href="#uso-de-ia">
+    <img src="https://img.shields.io/badge/09_Uso_de_IA-245478?style=for-the-badge&logo=openai&logoColor=white">
   </a>
 </p>
 
 <p align="center">
-  <a href="#declaracion-de-uso-de-ia">
-    <img src="https://img.shields.io/badge/10_Uso_de_IA-245478?style=for-the-badge">
-  </a>
   <a href="#referencias-bibliograficas">
-    <img src="https://img.shields.io/badge/11_Referencias-245478?style=for-the-badge&logo=zotero&logoColor=white">
+    <img src="https://img.shields.io/badge/10_Referencias-245478?style=for-the-badge&logo=zotero&logoColor=white">
   </a>
 </p>
 
 <hr>
+
+<!-- FIN DEL ÍNDICE DEL PROYECTO -->
+
 
 <!-- DESCRIPCIÓN DEL PROYECTO -->
 
@@ -857,3 +858,129 @@ Estas discrepancias evidencian la necesidad de examinar las condiciones locales 
 
 <!-- FIN DE LAS CONCLUSIONES -->
 
+<!-- REPRODUCIBILIDAD -->
+
+<a id="reproducibilidad"></a>
+
+## 8. Reproducibilidad del proyecto
+
+<p align="justify">
+Para garantizar la reproducibilidad del análisis, el proyecto incorpora los datos originales, los scripts de procesamiento y análisis, y el archivo <code>renv.lock</code>, que permite restaurar las versiones de los paquetes de R utilizados.
+</p>
+
+### 8.1. Descarga del repositorio
+
+Clonar el repositorio mediante Git:
+
+```bash
+git clone https://github.com/moliveraf/proyecto-final-mp25.git
+```
+
+Abrir el archivo `proyecto-final-mp25.Rproj` en RStudio.
+
+### 8.2. Restauración del entorno de trabajo
+
+Ejecutar en la consola de RStudio:
+
+```r
+install.packages("renv")
+renv::restore()
+```
+
+### 8.3. Ejecución de los scripts
+
+<p align="justify">
+Ejecutar los scripts en el orden establecido para reproducir el procesamiento de los datos, los análisis estadísticos y las visualizaciones.
+</p>
+
+```r
+source("02_scripts/01_cargar_librerias.r")
+source("02_scripts/02_cargar_datos.r")
+source("02_scripts/03_explorar_datos.r")
+source("02_scripts/04_validar_datos.r")
+source("02_scripts/05_depurar_datos.r")
+source("02_scripts/06_integrar_mediciones_sinca_sensores.r")
+source("02_scripts/07_boxplots_sinca_sensores.r")
+source("02_scripts/08_regresion_lineal_r2_sinca_sensores.r")
+source("02_scripts/09_analizar_episodios_extremos.r")
+```
+
+<p align="justify">
+Los datos procesados, las figuras y las tablas se generan en sus respectivas carpetas, manteniendo los datos originales sin modificaciones.
+</p>
+
+<p align="center">
+  <a href="#indice-del-proyecto">
+    <img src="https://img.shields.io/badge/↑_Volver_al_índice-245478?style=for-the-badge">
+  </a>
+</p>
+
+<hr>
+
+
+<!-- FIN DE LA REPRODUCIBILIDAD -->
+
+<!-- DECLARACIÓN DE USO DE INTELIGENCIA ARTIFICIAL -->
+
+<a id="uso-de-ia"></a>
+
+## 9. Declaración de uso de inteligencia artificial
+
+<p align="justify">
+Durante el desarrollo del proyecto se utilizó ChatGPT (OpenAI) como herramienta de apoyo para la elaboración, revisión y depuración de códigos en R, así como para la optimización de las visualizaciones.
+</p>
+
+<p align="justify">
+Las decisiones metodológicas, la revisión de los códigos, la interpretación de los resultados, la organización del repositorio y la redacción del informe constituyen responsabilidades de la autora.
+</p>
+
+<p align="center">
+  <a href="#indice-del-proyecto">
+    <img src="https://img.shields.io/badge/↑_Volver_al_índice-245478?style=for-the-badge">
+  </a>
+</p>
+
+<hr>
+
+<!-- FIN DE LA DECLARACIÓN DE USO DE INTELIGENCIA ARTIFICIAL -->
+
+
+<!-- REFERENCIAS BIBLIOGRÁFICAS -->
+
+<a id="referencias-bibliograficas"></a>
+
+## 10. Referencias bibliográficas
+
+<p align="justify">
+&bull; Aire Ciudadano. (2026). <i>Plataforma de monitoreo de calidad del aire mediante sensores de bajo costo</i>. <a href="https://sensor.aireciudadano.com/d/xTdfdbchs/sensores-chs?orgId=1">https://sensor.aireciudadano.com/d/xTdfdbchs/sensores-chs?orgId=1</a>
+</p>
+
+<p align="justify">
+&bull; IARC Working Group. (2016). <i>Outdoor air pollution</i>. IARC Monographs on the Evaluation of Carcinogenic Risks to Humans (Vol. 109). International Agency for Research on Cancer.
+</p>
+
+<p align="justify">
+&bull; Ministerio del Medio Ambiente de Chile. (2026). <i>Sistema de Información Nacional de Calidad del Aire (SINCA)</i>. <a href="https://sinca.mma.gob.cl/">https://sinca.mma.gob.cl/</a>
+</p>
+
+<p align="justify">
+&bull; Muñoz, R. C., Garreaud, R., Rutllant, J. A., Seguel, R., &amp; Corral, M. (2023). New observations of the meteorological conditions associated with particulate matter air pollution episodes in Santiago, Chile. <i>Atmosphere, 14</i>(9), 1454. <a href="https://doi.org/10.3390/atmos14091454">https://doi.org/10.3390/atmos14091454</a>
+</p>
+
+<p align="justify">
+&bull; Puentes, R., Marchant, C., Leiva, V., Figueroa-Zúñiga, J. I., &amp; Ruggeri, F. (2021). Predicting PM2.5 and PM10 levels during critical episodes management in Santiago, Chile, with a bivariate Birnbaum–Saunders log-linear model. <i>Mathematics, 9</i>(6), 645. <a href="https://doi.org/10.3390/math9060645">https://doi.org/10.3390/math9060645</a>
+</p>
+
+<p align="justify">
+&bull; World Health Organization. (2021). <i>WHO global air quality guidelines: Particulate matter (PM2.5 and PM10), ozone, nitrogen dioxide, sulfur dioxide and carbon monoxide</i>. World Health Organization.
+</p>
+
+<p align="center">
+  <a href="#indice-del-proyecto">
+    <img src="https://img.shields.io/badge/↑_Volver_al_índice-245478?style=for-the-badge">
+  </a>
+</p>
+
+<hr>
+
+<!-- FIN DE LAS REFERENCIAS BIBLIOGRÁFICAS -->
