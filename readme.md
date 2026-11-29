@@ -1,13 +1,47 @@
 
-# Análisis exploratorio del MP2.5 en Santiago de Chile
+<!-- PORTADA -->
 
-### Comparación de estaciones SINCA y sensores de bajo costo calibrados
+<h2 align="center">
+Análisis exploratorio del MP<sub>2.5</sub> en Santiago de Chile
+</h2>
 
-Pontificia Universidad Católica de Chile · Doctorado en Ciencias de la Ingeniería · 3 de diciembre de 2026
+<hr>
 
-María Cristina Olivera Ferrer
+<p align="center">
+  <img src="05_imagenes/01_santiago_contaminacion.jpg" width="32%" height="160">
+  <img src="05_imagenes/02_complejo_industrial_ventanas.jpg" width="32%" height="160">
+  <img src="05_imagenes/03_trafico_santiago.jpg" width="32%" height="160">
+</p>
 
-![Contaminación atmosférica en Santiago](05_imagenes/01_santiago1.jpg)
+<h4 align="center">
+Comparación de mediciones de las estaciones SINCA de Cerro Navia, Parque O’Higgins y Puente Alto con sensores de bajo costo calibrados
+</h4>
+
+<hr>
+
+<p align="center">
+  <strong>Proyecto Final: Postgrado Visualización y Análisis de Datos Medioambientales</strong>
+</p>
+
+<p align="center">
+  Pontificia Universidad Católica de Chile
+</p>
+
+<p align="center">
+  Doctorado en Ciencias de la Ingeniería
+</p>
+
+<p align="center">
+  <strong>Autora:</strong> María Cristina Olivera Ferrer
+</p>
+
+<p align="center">
+  <strong>Fecha de elaboración:</strong> 3 de diciembre de 2026
+</p>
+
+<hr>
+
+<!-- FIN DE LA PORTADA -->
 
 ---
 
